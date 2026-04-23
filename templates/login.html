@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KNS Portal Login</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f4; margin: 0; }
+        .box { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; width: 320px; }
+        input { padding: 12px; margin: 15px 0; width: 280px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        button { background: #004d00; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; font-size: 16px; }
+        img { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <img src="{{ url_for('static', filename='logo.png') }}" width="100" alt="KNS Logo">
+        <h2 style="color: #004d00; margin: 0;">KNS Portal</h2>
+        <p style="color: #666;">Student Verification System</p>
+        <form action="/verify" method="POST">
+            <input type="text" name="student_id" placeholder="Enter ID (e.g. 23-1599)" required>
+            <button type="submit">Verify Identity</button>
+        </form>
+    </div>
+</body>
+</html>

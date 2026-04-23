@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital ID - KNS Portal</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #fafafa; }
+        .card { border: 3px solid #004d00; border-radius: 15px; width: 340px; margin: auto; padding: 25px; background: white; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .badge { background: #28a745; color: white; padding: 6px 20px; border-radius: 20px; font-weight: bold; font-size: 14px; display: inline-block; }
+        .profile-img { width: 130px; height: 130px; border-radius: 10px; border: 2px solid #ddd; object-fit: cover; margin: 15px 0; }
+        .info-sectiodfgn { text-align: left; margin: 20px 0; padding-left: 25px; font-size: 15px; }
+        hr { border: 0.5px solid #eee; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="{{ url_for('static', filename='logo.png') }}" width="70">
+        <h2 style="color: #004d00; margin: 5px 0;">KOLEHIYO NG SUBIC</h2>
+        <hr>
+        
+        <img src="{{ url_for('static', filename='profiles/' + id_num + '.jpg') }}" class="profile-img" alt="Student Photo">
+
+        <h3 style="margin: 0;">{{ student.name }}</h3>
+        <p style="color: #666; margin: 5px 0;">{{ student.course }}</p>
+        <span class="badge">{{ student.status }}</span>
+        
+        <div class="info-section">
+            <p><strong>ID Number:</strong> {{ id_num }}</p>
+            <p><strong>Set:</strong> {{ student.set }}</p>
+            <p><strong>Year Level:</strong> {{ student.year }}</p>
+        </div>
+    </div>
+    <br>
+    <a href="/" style="text-decoration: none; color: #004d00; font-weight: bold;">← Logout</a>
+</body>
+</html>
